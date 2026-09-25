@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const cookies = require("cookie-parser");
+const { json } = require("express");
 require("dotenv").config();
 
 const auth = (req, res, next) => {

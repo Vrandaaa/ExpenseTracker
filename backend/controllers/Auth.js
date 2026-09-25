@@ -63,7 +63,7 @@ const loginHandler = async (req, res) => {
         const token = jwt.sign(payload,
             process.env.JWT_SECRET,
             {
-                expiresIn: "2h",
+                expiresIn: "3d",
             }
         );
 
