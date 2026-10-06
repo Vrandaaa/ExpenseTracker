@@ -18,7 +18,7 @@ const Income = () => {
     setShowForm(prev => !prev)
   }
   const { transactions } = useContext(TransactionContext);
-  const incomeTransacions = transactions.filter(item => item.type === 'Income');
+  const incomeTransacions = transactions.filter(item => item.type === 'income');
   const { incomeAmount, expenseAmount, balance, savings } = useFinanceStats();
   return (
     <div className='incomeConatiner'>
@@ -42,6 +42,7 @@ const Income = () => {
               title={'Recent Incomes'}
               data={incomeTransacions}
               grid={true}
+              showButton={true}
             />
           </div>
         </div>

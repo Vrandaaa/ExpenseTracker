@@ -1,27 +1,33 @@
 .dashboardPieChart {
     width: 100%;
-    /* height: 457px; */
     box-sizing: border-box;
+
     background: #FFFFFF;
-    border-radius: 18px;
-    padding: 1.5rem;
+    border-radius: 20px;
+
+    padding: 1rem 1.2rem;
 
     margin-top: 1.5rem;
 
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
 
-    transition: all 0.3s ease;
+    transition: box-shadow 0.2s ease;
 }
+
 .dashboardPieChart:hover {
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
 }
+
+
+/* Heading */
 
 .chartHeading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
 
-    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+
+    border-bottom: 1px solid #ECECEC;
 }
 
 .chartHeading h3 {
@@ -33,29 +39,19 @@
     color: #2F3A45;
 }
 
-.chartSubTitle {
-    font-size: 13px;
-    color: #7B8794;
-}
+
+/* Chart */
 
 .chartWrapper {
     width: 100%;
-    height: 320px;
+    height: 375px;
+    flex: 1;
+    /* min-height: 0; */
+    margin: 0;
 }
 
-.noChartData {
-    height: 320px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    color: #7B8794;
-    font-size: 15px;
-    font-weight: 500;
-}
-
-/* Legend Styling */
+/* Legend */
 
 .recharts-legend-wrapper {
     font-size: 13px;
@@ -64,15 +60,18 @@
 .recharts-default-legend {
     display: flex !important;
     justify-content: center;
+
     gap: 18px;
 }
 
 .recharts-legend-item-text {
-    color: #2F3A45 !important;
+    color: #52606D !important;
+
     font-weight: 500;
 }
 
-/* Tooltip Styling */
+
+/* Tooltip */
 
 .recharts-tooltip-wrapper {
     outline: none;
@@ -80,6 +79,7 @@
 
 .recharts-default-tooltip {
     border-radius: 12px !important;
+
     border: none !important;
 
     background: #FFFFFF !important;
@@ -89,8 +89,26 @@
 
 .recharts-tooltip-label {
     color: #2F3A45 !important;
+
     font-weight: 600;
 }
+
+
+/* Empty state */
+
+.noChartData {
+    height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #7B8794;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
 
 /* Responsive */
 
@@ -101,10 +119,30 @@
     }
 
     .chartWrapper {
-        height: 260px;
+        height: 280px;
     }
 
     .chartHeading h3 {
         font-size: 16px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .dashboardPieChart {
+        border-radius: 16px;
+    }
+
+    .chartWrapper {
+        height: 240px;
+    }
+
+    .recharts-default-legend {
+        gap: 10px;
+    }
+
+    .recharts-legend-item-text {
+        font-size: 12px;
     }
 }

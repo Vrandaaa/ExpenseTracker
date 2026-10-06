@@ -1,4 +1,3 @@
-import React from 'react'
 import './Card.css'
 import { NavLink } from 'react-router-dom'
 const Card = (props) => {

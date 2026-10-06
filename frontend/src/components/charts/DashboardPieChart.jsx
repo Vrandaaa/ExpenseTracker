@@ -16,10 +16,10 @@ const DashboardPieChart = () => {
     const { incomeAmount, expenseAmount, balance } = useFinanceStats();
 
     const COLORS = [
-        '#0bd455', // Income
-        '#de0e0e', // Expense
-        '#83adf1'  // Savings
-    ];
+    '#7BA7D9', // Income
+    '#E98B8B', // Expense
+    '#A99BCF'  // Savings
+];
 
     const pieData = [
         {
@@ -60,8 +60,6 @@ const DashboardPieChart = () => {
 
             <div className="chartHeading">
                 <h3>Financial Overview</h3>
-
-                
             </div>
 
             <div className="chartWrapper">
@@ -75,13 +73,13 @@ const DashboardPieChart = () => {
                         <Pie
                             data={pieData}
                             cx="50%"
-                            cy="50%"
-                            innerRadius={75}
-                            outerRadius={100}
-                            paddingAngle={1}
+                            cy="45%"
+                            innerRadius="55%"
+                            outerRadius="78%"
+                            paddingAngle={3}
                             dataKey="value"
                             nameKey="name"
-                            label
+                            stroke="none"
                         >
                             {pieData.map((entry, index) => (
                                 <Cell

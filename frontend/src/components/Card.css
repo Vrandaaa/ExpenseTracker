@@ -136,43 +136,143 @@
 
 
 
-/* MOBILE */
+/* =========================
+   TABLET
+========================= */
 
-
-@media(max-width:768px){
-
+@media (max-width: 1024px) {
 
     .dashboardCard {
-
-        max-width:none;
-
-        width:100%;
-
-
-        height:85px;
-
-
+        height: 88px;
+        padding: 1rem;
+        gap: 14px;
     }
-
-
 
     .cardIcon {
-
-        width:48px;
-
-        height:48px;
-
-        min-width:48px;
-
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+        font-size: 22px;
     }
 
-
+    .cardTitle {
+        font-size: 13px;
+    }
 
     .cardAmount {
+        font-size: 23px;
+    }
+}
 
-        font-size:22px;
 
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .dashboardCard {
+        width: 100%;
+        height: 82px;
+
+        padding: 0.9rem 1rem;
+
+        gap: 12px;
+
+        border-radius: 15px;
     }
 
+    .cardIcon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
 
+        font-size: 20px;
+    }
+
+    .cardContent {
+        min-width: 0;
+    }
+
+    .cardTitle {
+        font-size: 13px;
+        line-height: 1.2;
+    }
+
+    .cardAmount {
+        margin-top: 5px;
+
+        font-size: 21px;
+        line-height: 1.1;
+
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .dashboardCard {
+        height: 76px;
+
+        padding: 0.75rem;
+
+        gap: 10px;
+
+        border-radius: 14px;
+    }
+
+    .cardIcon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+
+        font-size: 18px;
+    }
+
+    .cardTitle {
+        font-size: 12px;
+    }
+
+    .cardAmount {
+        font-size: 19px;
+    }
+}
+
+
+/* =========================
+   VERY SMALL PHONES
+========================= */
+
+@media (max-width: 360px) {
+
+    .dashboardCard {
+        height: 70px;
+
+        padding: 0.65rem;
+
+        gap: 8px;
+    }
+
+    .cardIcon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+
+        font-size: 17px;
+    }
+
+    .cardTitle {
+        font-size: 11px;
+    }
+
+    .cardAmount {
+        font-size: 17px;
+    }
 }

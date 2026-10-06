@@ -67,17 +67,17 @@
     display: flex;
     gap: 15px;
     width: 100%;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    /* align-items: flex-start;
+    flex-wrap: wrap; */
 }
 .transactionsSection {
-    flex: 2;
-    max-width: 550px;
+    flex: 1;
+    /* max-width: 550px; */
 }
 
 .chartSection {
     flex: 1;
-    min-width: 0;
+    /* min-width: 0; */
 }
 /* =========================
    MOBILE RESPONSIVE

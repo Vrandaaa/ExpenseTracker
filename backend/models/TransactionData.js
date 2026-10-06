@@ -4,7 +4,7 @@ const UserData = require("./UserData");
 const transactionSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
-        reuired: true,
+        required: true,
         ref: "UserData",
     },
     title:{
@@ -15,18 +15,21 @@ const transactionSchema = new mongoose.Schema({
     amount:{
         type:Number,
         required:true,
-        trim:true,
     },
     type:{
         type:String,
         required: true,
         enum: ["expense" , "income"],
-    },  
+    }, 
+    date:{
+        type: Date,
+        default: Date.now,
+    },
     createdAt:{
         type: Date,
         default: Date.now,
     },
-    updateAt:{
+    updatedAt:{
         type: Date,
         default: Date.now,
     },

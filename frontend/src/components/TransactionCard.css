@@ -12,8 +12,11 @@
 
     display:flex;
     flex-direction:column;
-
+    transition: all 0.3s ease;
     margin-top:1.5rem;
+}
+.card:hover{
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
 }
 
 /* Heading */

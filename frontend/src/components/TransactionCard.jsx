@@ -8,15 +8,20 @@ const TransactionCard = (props) => {
     (a, b) => new Date(b.date) - new Date(a.date)
   );
   const [showAll, setShowAll] = useState(false);
-  const visibleTransactions = showAll
-    ? sortedTransactions
-    : sortedTransactions.slice(0, 4);
+  // const visibleTransactions = props.limit
+  //   ? sortedTransactions.slice(0, props.limit)
+  //   : sortedTransactions;
+  const visibleTransactions = props.showButton
+    ? (showAll ? sortedTransactions : sortedTransactions.slice(0, 4))
+    : props.limit
+        ? sortedTransactions.slice(0, props.limit)
+        : sortedTransactions;
   return (
     <div className={props.grid ? "card gridCard" : "card"}>
       <div className='heading'>
         <p>{props.title}</p>
         {
-          props.data.length > 4 && (
+          props.showButton && props.data.length > 4 && (
             <button onClick={() => setShowAll(!showAll)}>
               {showAll ? 'Show Less' : 'Show All'}
             </button>
@@ -33,10 +38,10 @@ const TransactionCard = (props) => {
             visibleTransactions.map((i) => (
               <TransactionRecords
                 key={i.id}
-                id={i.id}
+                id={i._id}
                 title={i.title}
                 amount={i.amount}
-                icon={i.icon}
+                icon={i.emoji}
                 date={i.date}
                 type={i.type}
               // category={i.category}

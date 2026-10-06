@@ -12,14 +12,15 @@ const TransactionForm = ({ fixedType = "" }) => {
     const [emoji, setEmoji] = useState(null);
     const [showEmojiPicker, setShowEmojiPicker] = useState(false);
     const { addTransaction } = useContext(TransactionContext);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     function closeBtnHandler() {
-        setShowForm(!showForm)
+        setShowForm(prev => !prev);
     }
 
     const [formData, setFormData] = useState({
         icon: "",
         title: "",
-        amount: Number(),
+        amount: "",
         type: fixedType,
         // category: "",
         date: ""
@@ -72,7 +73,7 @@ const TransactionForm = ({ fixedType = "" }) => {
     function handleChange(event) {
         setFormData(prev => ({
             ...prev,
-            [event.target.name]: event.target.name === 'amount' ? Number(event.target.value): event.target.value
+            [event.target.name]: event.target.value
         }));
     }
 
@@ -87,103 +88,100 @@ const TransactionForm = ({ fixedType = "" }) => {
         setShowEmojiPicker(false);
     }
 
-    function formSubmitHandler(e) {
+    async function formSubmitHandler(e) {
         e.preventDefault();
 
-        const rel = validateForm();
-
-        if (rel) {
-            try {
-                addTransaction(formData);
-                toast.success("Transaction added");
-                // clear form
-                setFormData({
-                    icon: "",
-                    title: "",
-                    amount: "",
-                    type: fixedType,
-                    // category: "",
-                    date: ""
-                });
-                setEmoji(null);
-            }catch {
-                toast.error("There is some error sorry");
-                console.log(formData);
-            }
-
-        } else {
-            toast.error("Please fill the form correctly");
+        if (!validateForm()) {
+            return;
         }
+
+
+        try {
+            setIsSubmitting(true);
+            await addTransaction(formData);
+            toast.success("Transaction added");
+            // clear form
+            setFormData({
+                icon: "",
+                title: "",
+                amount: "",
+                type: fixedType,
+                // category: "",
+                date: ""
+            });
+            setEmoji(null);
+        }
+        catch(error) {
+            console.log("Transaction error:", error);
+            toast.error("There is some error sorry");
+        }
+
+        finally {
+            setIsSubmitting(false);
+        }
+
     }
 
-    return (
 
-        <div className={showForm ? 'modalOverlay' : 'hide'}>
+return (
 
-            <div className='transactionCard'>
+    <div className={showForm ? 'modalOverlay' : 'hide'}>
 
-                <button className='closeBtn' onClick={closeBtnHandler}>✕</button>
+        <div className='transactionCard'>
 
-                <h2>Add Transaction</h2>
+            <button className='closeBtn' type='button' onClick={closeBtnHandler}>✕</button>
 
-                <form className='transactionForm'>
+            <h2>Add Transaction</h2>
 
-                    <label>Transaction Icon</label>
-                    <div className='emojiSelector'>
-                        <button type='button' name='icon' className='emojiBtn' onClick={() => setShowEmojiPicker(!showEmojiPicker)}>{emoji}</button>
-                        {showEmojiPicker && (
-                            <div className='pickerContainer'>
-                                <EmojiPicker
-                                    onEmojiClick={handleEmojiClick}
-                                />
-                            </div>
-                        )}
-                    </div>
+            <form className='transactionForm' onSubmit={formSubmitHandler}>
 
-                    <label>Title</label>
-                    <input name='title' type='text' placeholder='Enter title' onChange={handleChange} value={formData.title} />
-
-                    <label>Amount</label>
-                    <input type='text' name='amount' placeholder='Enter amount' onChange={handleChange} value={formData.amount} />
-
-                    {!fixedType && (
-
-                        <>
-                            <label>Type</label>
-
-                            <select name='type' value={formData.type} onChange={handleChange}>
-                                <option value="">Select Type</option>
-                                <option value="Income">Income</option>
-                                <option value="Expense">Expense</option>
-                            </select>
-                        </>
-
+                <label>Transaction Icon</label>
+                <div className='emojiSelector'>
+                    <button type='button' name='icon' className='emojiBtn' onClick={() => setShowEmojiPicker(prev => !prev)}>{emoji}</button>
+                    {showEmojiPicker && (
+                        <div className='pickerContainer'>
+                            <EmojiPicker
+                                onEmojiClick={handleEmojiClick}
+                            />
+                        </div>
                     )}
+                </div>
 
-                    {/* <label>Category</label>
+                <label>Title</label>
+                <input name='title' type='text' placeholder='Enter title' onChange={handleChange} value={formData.title} />
+
+                <label>Amount</label>
+                <input type='text' name='amount' placeholder='Enter amount' onChange={handleChange} value={formData.amount} />
+
+                {!fixedType && (
+
+                    <>
+                        <label>Type</label>
+
+                        <select name='type' value={formData.type} onChange={handleChange}>
+                            <option value="">Select Type</option>
+                            <option value="Income">Income</option>
+                            <option value="Expense">Expense</option>
+                        </select>
+                    </>
+
+                )}
+
+                {/* <label>Category</label>
                     <input type='text' name='category' placeholder='Food / Shopping / Salary' onChange={handleChange} value={formData.category} /> */}
 
-                    <label>Date</label>
-                    <input type='date' name='date' max={today} onChange={handleChange} value={formData.date} />
+                <label>Date</label>
+                <input type='date' name='date' max={today} onChange={handleChange} value={formData.date} />
 
-                    <button className='addBtn' type='submit' onClick={formSubmitHandler}>
-                        Add Transaction
-                    </button>
+                <button className='addBtn' type='submit' disabled={isSubmitting}>
+                    {isSubmitting ? "Adding..." : "Add Transaction"}
+                </button>
 
-                </form>
-                <ToastContainer
-                    position="top-right"
-                    autoClose={2000}
-                    hideProgressBar={true}
-                    newestOnTop
-                    closeOnClick
-                    pauseOnHover
-                    toastClassName="customToast"
-                />
-            </div>
+            </form>
+            
+        </div>
 
-        </div >
-    )
+    </div >
+)
 }
-
 export default TransactionForm

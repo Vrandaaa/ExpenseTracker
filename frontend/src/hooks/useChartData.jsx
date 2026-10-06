@@ -39,7 +39,7 @@ export function useChartData() {
             };
         }
 
-        if (transaction.type === "Income") {
+        if (transaction.type === "income") {
             monthlyTotals[month].income += amount;
         }
         else {
@@ -64,7 +64,7 @@ export function useChartData() {
 
 
         const target =
-            transaction.type === "Income"
+            transaction.type === "income"
                 ? incomeTotals
                 : expenseTotals;
 

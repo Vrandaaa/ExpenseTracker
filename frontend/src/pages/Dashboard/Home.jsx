@@ -1,10 +1,9 @@
-import React from 'react'
 import NavBar from '../../components/NavBar'
 import './Home.css'
 import Card from '../../components/Card'
 import TransactionForm from '../../components/TransactionForm'
 import ActionCard from '../../components/ActionCard'
-import { useState, useEffect, useContext } from 'react'
+import { useState, useContext } from 'react'
 import TransactionCard from '../../components/TransactionCard'
 import { TransactionContext } from '../../Context/TransactionContext'
 import { useFinanceStats } from '../../hooks/useFinanceStats';
@@ -13,22 +12,32 @@ import { FaWallet } from "react-icons/fa";
 import { FaMoneyBillWave } from "react-icons/fa";
 import { FaCreditCard } from "react-icons/fa";
 import IncomeExpenseBarChart from '../../components/charts/IncomeExpenseBarChart'
-
+import Loading from '../../components/Loading'
+import TransactionError from '../../components/TransactionError'
+import { AuthContext } from '../../Context/AuthContext'
 const Home = () => {
   const [showForm, setShowForm] = useState(false)
-  const { transactions } = useContext(TransactionContext);
-  
+  const { transactions , transactionsLoading, transactionError } = useContext(TransactionContext);
+  const {user} = useContext(AuthContext);
+
   function addTransactionHandler() {
     setShowForm(prev => !prev)
   }
   const { incomeAmount, expenseAmount, balance, savings } = useFinanceStats();
+  
+  if(transactionsLoading){
+    return <Loading/>
+  }
 
+  if(transactionError){
+    return <TransactionError/>
+  }
 
   return (
     <div className='homeContainer'>
       <NavBar />
       <div className='contentSide'>
-        <p>Welcome back , <span className='userName'>Vranda!</span></p>
+        <p>Welcome back , <span className='userName'>{user.name}!</span></p>
         <div className='cardsContainer'>
           <Card title="Total Balance" amount={balance} path="/home" icon={<FaWallet size={25}/>}/>
           <Card title="Expense" amount={expenseAmount} path="/expense" icon={<FaCreditCard  size={25}/>}/>
@@ -48,6 +57,8 @@ const Home = () => {
             <TransactionCard
               title="Recent Transaction"
               data={transactions}
+              limit={4}
+              showButton={false}
             />
           </div>
 

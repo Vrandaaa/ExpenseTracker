@@ -73,6 +73,12 @@
     color: var(--text-muted);
 }
 
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .buttons button.active {
     background-color: white;
     color: var(--active-blue);

@@ -1,0 +1,82 @@
+
+.transaction-error {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.transaction-error-card {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.transaction-error-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+.transaction-error-card h2 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.transaction-error-description {
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.transaction-error-message {
+    margin: 12px 0 0;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.transaction-error-button {
+    margin-top: 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #111827;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.1s ease;
+}
+
+.transaction-error-button:hover {
+    background-color: #374151;
+}
+
+.transaction-error-button:active {
+    transform: scale(0.97);
+}

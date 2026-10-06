@@ -1,21 +1,24 @@
 const TransactionData = require("../models/TransactionData");
 const createTransaction = async (req, res) => {
+    console.log("Create transaction called");
     try {
-        const { title, amount, type, date, emoji } = req.body;
+        const { title, amount, type, date, icon } = req.body;
         const newTransaction = await TransactionData.create({
             userId: req.user.id,
             title,
             amount,
-            type,
-            createdAt: date,
-            emoji,
+            type : type.toLowerCase(),
+            date: date,
+            emoji : icon,
         });
+        
         return res.status(200).json({
             success: true,
             messgae: "Transaction created successfully",
             data: newTransaction,
         });
     } catch (error) {
+        console.log(error)
         return res.status(500).json({
             success: false,
             error: error.message,

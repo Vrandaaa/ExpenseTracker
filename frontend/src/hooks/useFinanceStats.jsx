@@ -2,8 +2,8 @@ import { useContext} from "react";
 import { TransactionContext } from "../Context/TransactionContext";
 export function useFinanceStats(){
     const {transactions} = useContext(TransactionContext);
-    const incomeTransacions = transactions.filter(item => item.type === 'Income')
-    const expenseTransacions = transactions.filter(item => item.type === 'Expense')
+    const incomeTransacions = transactions.filter(item => item.type === 'income')
+    const expenseTransacions = transactions.filter(item => item.type === 'expense')
     let expenseAmount = 0
     let incomeAmount = 0
     for(let i = 0 ; i < incomeTransacions.length ; i++){

@@ -4,12 +4,8 @@ import { useEffect } from 'react';
 
 
 export default function AuthContextProvider({ children }) {
-    //setting the  initial value of isLoggedIn based on the expression return true or false
-    // const [isLoggedIn , setIsLoggedIn] = useState(localStorage.getItem("isLoggedIn") === 'true');
-
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    //navigate to home page if isLoggedIn value is true.
     useEffect(() => {
         checkAuth();
     }, []);
@@ -17,7 +13,7 @@ export default function AuthContextProvider({ children }) {
 
     async function checkAuth() {
         try {
-            const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/me`,
+            const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/auth/me`,
                 {
                     credentials: "include"
                 }
@@ -25,8 +21,6 @@ export default function AuthContextProvider({ children }) {
             const data = await response.json();
             if (data.success) {
                 setUser(data.user);
-                // toast.success(data.message);
-                // navigate("/home");
             }
             else {
                 setUser(null);
@@ -41,7 +35,7 @@ export default function AuthContextProvider({ children }) {
 
     async function login(obj) {
         try {
-            const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/login`,
+            const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/auth/login`,
                 {
                     method: "POST",
                     headers: {
@@ -58,14 +52,12 @@ export default function AuthContextProvider({ children }) {
                     message: data.message || "Login failed",
                 }
             }
-            // localStorage.setItem("isLoggedIn","true");
-            // setIsLoggedIn(true);
-            checkAuth();
+          
+            await checkAuth();
             return {
                 success: true,
                 data
             };
-            // return response;
         } catch (error) {
             console.log("login error ->", error)
             return {
@@ -78,7 +70,7 @@ export default function AuthContextProvider({ children }) {
 
     async function signup(obj) {
         try {
-            const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/signup`,
+            const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/auth/signup`,
                 {
                     method: "POST",
                     headers: {
@@ -95,9 +87,6 @@ export default function AuthContextProvider({ children }) {
                     message: data.message || "SignUp failed",
                 }
             }
-            // localStorage.setItem("isLoggedIn","true");
-            // setIsLoggedIn(true);
-
             return {
                 success: true,
                 data
@@ -115,20 +104,32 @@ export default function AuthContextProvider({ children }) {
 
     async function logout() {
         try {
-            const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/logout`,
+            const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/auth/logout`,
                 {
                     method: "POST",
                     credentials: "include",
                 }
             );
             const data = await response.json();
-
-            if (response.ok) {
-                // setIsLoggedIn(false);
-                return data;
+            console.log(data);
+            if (!response.ok) {
+                return {
+                    success : false,
+                    message: data.message || "Logout failed",
+                };
             }
+
+            setUser(null);
+            return { 
+                success: true, 
+                data, 
+            };
+
         } catch (error) {
             console.log("Logout error ->", error);
+
+            return { success: false,
+             message: "Server error is there.", };
         }
     }
 

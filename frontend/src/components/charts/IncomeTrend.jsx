@@ -15,7 +15,6 @@ import './IncomeTrend.css'
 const IncomeTrend = () => {
 
     const { incomeTrendData } = useChartData();
-    console.log("checking total", incomeTrendData)
     const CustomTooltip = ({ active, payload }) => {
 
         if (!active || !payload || !payload.length) {

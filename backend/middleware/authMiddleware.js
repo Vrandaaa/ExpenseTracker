@@ -1,6 +1,5 @@
 const jwt = require("jsonwebtoken");
-const cookies = require("cookie-parser");
-const { json } = require("express");
+const UserData =  require("../models/UserData");
 require("dotenv").config();
 
 const auth = (req, res, next) => {
@@ -31,12 +30,34 @@ const auth = (req, res, next) => {
         })
     }
 }
-const getMe = (req, res) => {
-    return res.status(200).json({
-        success: true,
-        user: req.user,
-        message:"welcome back user"
-    });
+const getMe = async(req, res) => {
+    // return res.status(200).json({
+    //     success: true,
+    //     user: req.user,
+    //     message:"welcome back user"
+    // });
+    try {
+        const user = await UserData.findById(req.user.id).select("-password");
+        //keeps password excluded
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            user: user,
+            message: "Welcome back user"
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "Something went wrong",
+            error: error.message
+        });
+    }
 };
 
 module.exports = {getMe , auth}

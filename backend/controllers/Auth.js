@@ -24,7 +24,7 @@ const signUpHandler = async (req, res) => {
     } catch (error) {
         return res.status(400).json({
             success: false,
-            messgae: "There is some error in hashing the password.",
+            message: "There is some error in hashing the password.",
             error: error
         })
     }
@@ -57,7 +57,7 @@ const loginHandler = async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
     if (isMatch) {
         const payload = {
-            // email : user.email,
+            // name : user.name,
             id: user._id,
         }
         const token = jwt.sign(payload,
@@ -77,6 +77,7 @@ const loginHandler = async (req, res) => {
             secure: true,
         };
 
+        console.log("hyy user, " , user);
 
         //storing token inside cookie.
         return res.cookie("token", token, options).status(200).json({

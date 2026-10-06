@@ -1,4 +1,4 @@
-import React from 'react';
+// import React from 'react';
 import { useState, useContext } from 'react';
 import './Auth.css'
 import bill from '../../assets/bill.jpg'
@@ -8,7 +8,7 @@ import 'react-toastify/dist/ReactToastify.css'
 import { useNavigate } from 'react-router-dom'
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { AuthContext } from '../../Context/AuthContext';
-import { useEffect } from 'react';
+// import { useEffect } from 'react';
 
 
 const LoginSignup = () => {
@@ -21,6 +21,7 @@ const LoginSignup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { login, signup } = useContext(AuthContext);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
 
 
   //checking if the entered email is in correct format or not
@@ -64,9 +65,16 @@ const LoginSignup = () => {
   //function for login dealing with password and email only.
   async function loginHandler(e) {
     e.preventDefault();// preventing the default behaviour of submit button
+    if (isLoggingIn) {
+      return;
+    }
     const isValid = validateForm();
+    if (!isValid) {
+      return;
+    }
+    setIsLoggingIn(true);
     //if is valid is true navigate to home page with a toast message saying "Login Successfull".
-    if (isValid) {
+    try {
       const obj = {
         email: email,
         password: password,
@@ -81,15 +89,19 @@ const LoginSignup = () => {
       else {
         toast.error(result.message);
       }
-
-    }
-    else {
-      return
+    } catch (error) {
+      console.log("Login error:", error);
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsLoggingIn(false);
     }
   }
 
   async function signupHandler(e) {
     e.preventDefault();//prevent default behaviour of submit button
+    if (isLoggingIn) {
+      return;
+    }
     if (!name.trim()) {//remove extra white spaces from name 
       toast.error("Please enter name");//if name empty send toast of error
       return;
@@ -99,7 +111,11 @@ const LoginSignup = () => {
       return;
     }
     const isValid = validateForm();
-    if (isValid) {
+    if (!isValid) {
+      return;
+    }
+    setIsLoggingIn(true);
+    try {
       const obj = {
         email: email,
         password: password,
@@ -115,12 +131,12 @@ const LoginSignup = () => {
       else {
         toast.error(result.message);
       }
+    } catch (error) {
+      console.log("Signup error:", error);
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsLoggingIn(false);
     }
-    else {
-      return;
-    }
-
-
   }
   return (
     <div className='wrapper'>
@@ -139,7 +155,7 @@ const LoginSignup = () => {
                   <span className='eyeIcon' onClick={() => setShowPassword(!showPassword)}> {showPassword ? <FaEye /> : <FaEyeSlash />}</span>
                 </div>
                 <a href='#'>Forgot Passoword?</a>
-                <button className='submitBtn' type='submit'>Login</button>
+                <button className='submitBtn' type='submit' disabled={isLoggingIn || !email.trim() || !password}>{isLoggingIn ? "Logging in..." : "Login"}</button>
                 <a href='#'>New user? Please - <span onClick={() => setIsLogin(false)}>SignUp</span></a>
 
               </form>
@@ -158,7 +174,7 @@ const LoginSignup = () => {
                   <input type={showConfirmPassword ? 'text' : 'password'} placeholder='Confirm Password' value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
                   <span className='eyeIcon' onClick={() => setShowConfirmPassword(!showConfirmPassword)}> {showConfirmPassword ? <FaEye /> : <FaEyeSlash />}</span>
                 </div>
-                <button className='submitBtn' type='submit'>SignUp</button>
+                <button className='submitBtn' type='submit' disabled={isLoggingIn || !email.trim() || !password || !name.trim() || !confirmPassword}>{isLoggingIn ? "Signing up..." : "SignUp"}</button>
                 <a href='#'>Already a user? Please - <span onClick={() => setIsLogin(true)}>Login</span></a>
               </form>
             )

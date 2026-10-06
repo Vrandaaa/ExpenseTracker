@@ -1,59 +1,178 @@
 .monthlyBarChart {
-    background: #ffffff;
-
-    margin-top: 1.5rem;
-
-    padding: 1.5rem;
-
-    border-radius: 18px;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
-
-    transition: .3s ease;
-
     width: 100%;
     box-sizing: border-box;
+    background: #ffffff;
+    padding: 1.4rem 1.5rem 1.2rem;
+    margin-top: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .monthlyBarChart:hover {
-    box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
 }
 
-.monthlyBarChart h3 {
-    margin: 0 0 1.25rem 0;
 
+/* ---------- Header ---------- */
+
+.chartHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.chartHeader h3 {
+    margin: 0;
     font-size: 18px;
     font-weight: 600;
-
     color: #2F3A45;
 }
 
+.chartHeader p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: #8A96A3;
+}
+
+.chartCount {
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #F4F7F9;
+    color: #697785;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+/* ---------- Chart ---------- */
+
 .monthlyChartWrapper {
     width: 100%;
-    height: 350px;
+    height: clamp(250px, 32vw, 330px);
+    margin-top: 0.5rem;
 }
 
-.recharts-cartesian-axis-tick-value {
-    font-size: 13px;
+
+/* ---------- Recharts ---------- */
+
+.monthlyBarChart .recharts-cartesian-axis-tick-value {
+    fill: #87929E;
+    font-size: 12px;
 }
 
-.recharts-legend-wrapper {
-    font-size: 13px;
+.monthlyBarChart .recharts-cartesian-grid-horizontal line {
+    stroke: #EEF1F4;
 }
 
-.recharts-tooltip-wrapper {
+.monthlyBarChart .recharts-cartesian-grid-vertical {
+    display: none;
+}
+
+.monthlyBarChart .recharts-tooltip-wrapper {
     outline: none;
 }
 
-.recharts-default-tooltip {
+.monthlyBarChart .recharts-default-tooltip {
     border: none !important;
-    border-radius: 12px !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .1);
-    background: white !important;
+    border-radius: 14px !important;
 }
 
+
+/* ---------- Empty state ---------- */
+
+.emptyChart {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.emptyChartMessage {
+    flex: 1;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #9AA5AF;
+}
+
+.emptyChartMessage span {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.emptyChartMessage p {
+    margin: 0;
+    font-size: 13px;
+}
+
+
+/* ---------- Tablet ---------- */
+
 @media (max-width: 768px) {
+
+    .monthlyBarChart {
+        padding: 1.2rem;
+        border-radius: 17px;
+    }
+
+    .chartHeader h3 {
+        font-size: 16px;
+    }
+
+    .chartHeader p {
+        font-size: 11px;
+    }
+
+    .monthlyChartWrapper {
+        height: 280px;
+    }
+
+    .chartCount {
+        font-size: 11px;
+        padding: 5px 9px;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 480px) {
+
     .monthlyBarChart {
         padding: 1rem;
+        border-radius: 15px;
+    }
+
+    .chartHeader {
+        align-items: flex-start;
+    }
+
+    .chartHeader h3 {
+        font-size: 15px;
+    }
+
+    .chartHeader p {
+        font-size: 10px;
+    }
+
+    .chartCount {
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    .monthlyChartWrapper {
+        height: 240px;
+        margin-top: 0.8rem;
+    }
+
+    .monthlyBarChart .recharts-cartesian-axis-tick-value {
+        font-size: 10px;
     }
 }

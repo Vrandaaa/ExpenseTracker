@@ -1,17 +1,24 @@
 import React, { useState, useContext } from 'react'
 import './TransactionRecords.css'
-import { FaArrowTrendUp, FaArrowTrendDown, FaTrash } from "react-icons/fa6";
+import { FaArrowTrendUp, FaArrowTrendDown, FaTrash, FaPen } from "react-icons/fa6";
 import { TransactionContext } from '../Context/TransactionContext';
 import DeleteConfirmation from './DeleteConfirmation';
-
+import UpdateTransaction from './UpdateTransaction';
 
 const TransactionRecords = (props) => {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
-    const { deleteTransaction } = useContext(TransactionContext)
+    const [showUpdateModal, setShowUpdateModal] = useState(false);
+
+    const { deleteTransaction, updateTransaction } = useContext(TransactionContext)
 
     function deleteHandler() {
         deleteTransaction(props.id);
+        console.log("this is the id", props.id)
         setShowDeleteModal(false);
+    }
+    function updateHandler(id, updatedData) {
+        updateTransaction(id, updatedData);
+        setShowUpdateModal(false);
     }
     function getSuffix(day) {
         if (day > 3 && day < 21) return "th";
@@ -55,15 +62,23 @@ const TransactionRecords = (props) => {
                         <span>{props.title}</span>
                         <span>{formattedDate}</span>
                     </div>
-                    <div className={`amount ${props.type === "Income" ? "income" : "expense"}`}><span>{props.type === 'Income' ? <FaArrowTrendUp /> : <FaArrowTrendDown />}</span><span>₹{props.amount}</span></div>
+                    <div className={`amount ${props.type === "income" ? "income" : "expense"}`}><span>{props.type === 'income' ? <FaArrowTrendUp /> : <FaArrowTrendDown />}</span><span>₹{props.amount}</span></div>
                     <div className='delete' onClick={() => setShowDeleteModal(true)}><FaTrash /></div>
-                    <DeleteConfirmation
-                        isOpen={showDeleteModal}
-                        onClose={() => setShowDeleteModal(false)}
-                        onConfirm={deleteHandler}
-                    />
+
+                    <div className='update' onClick={() => setShowUpdateModal(true)}><FaPen /></div>
                 </div>
             </div>
+            <DeleteConfirmation
+                isOpen={showDeleteModal}
+                onClose={() => setShowDeleteModal(false)}
+                onConfirm={deleteHandler}
+            />
+            <UpdateTransaction
+                isOpen={showUpdateModal}
+                onClose={() => setShowUpdateModal(false)}
+                onConfirm={updateHandler}
+                transaction={props}
+            />
         </div>
     )
 }

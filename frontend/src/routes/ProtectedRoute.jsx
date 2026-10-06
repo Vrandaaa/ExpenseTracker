@@ -1,6 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../Context/AuthContext";
+import  Loading from "../components/Loading" 
 
 const ProtectedRoute = () => {
 
@@ -8,7 +9,7 @@ const ProtectedRoute = () => {
 
 
     if (loading) {
-        return <div>Checking authentication...</div>;
+        return <Loading/>;
     }
 
     return user

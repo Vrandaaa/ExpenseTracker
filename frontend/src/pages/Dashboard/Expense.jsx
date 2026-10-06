@@ -19,7 +19,7 @@ const Expense = () => {
     setShowForm(prev => !prev)
   }
   const { transactions } = useContext(TransactionContext);
-  const expenseTransacions = transactions.filter(item => item.type === 'Expense');
+  const expenseTransacions = transactions.filter(item => item.type === 'expense');
   const { incomeAmount, expenseAmount, balance, savings } = useFinanceStats();
 
   return (
@@ -42,7 +42,12 @@ const Expense = () => {
           {showForm && <TransactionForm fixedType="Expense" />}
         </div>
         <ExpenseTrend />
-        <TransactionCard title={'Recent Expenses'} data={expenseTransacions} grid={true}/>
+        <TransactionCard 
+          title={'Recent Expenses'} 
+          data={expenseTransacions} 
+          grid={true}
+          showButton={true}
+          />
       </div>
       
     </div>
