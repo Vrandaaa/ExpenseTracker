@@ -1,5 +1,5 @@
 
-.transaction-error {
+.error {
     min-height: 60vh;
     display: flex;
     align-items: center;
@@ -7,13 +7,13 @@
     padding: 24px;
 }
 
-.transaction-error-card {
+.error-card {
     width: 100%;
     max-width: 420px;
     text-align: center;
 }
 
-.transaction-error-icon {
+.error-icon {
     width: 64px;
     height: 64px;
     margin: 0 auto 20px;
@@ -27,27 +27,27 @@
     color: #ef4444;
 }
 
-.transaction-error-card h2 {
+.error-card h2 {
     margin: 0;
     color: #1f2937;
     font-size: 20px;
     font-weight: 600;
 }
 
-.transaction-error-description {
+.error-description {
     margin: 8px 0 0;
     color: #6b7280;
     font-size: 14px;
     line-height: 1.6;
 }
 
-.transaction-error-message {
+.error-message {
     margin: 12px 0 0;
     color: #9ca3af;
     font-size: 12px;
 }
 
-.transaction-error-button {
+.error-button {
     margin-top: 24px;
 
     display: inline-flex;
@@ -73,10 +73,10 @@
         transform 0.1s ease;
 }
 
-.transaction-error-button:hover {
+.error-button:hover {
     background-color: #374151;
 }
 
-.transaction-error-button:active {
+.error-button:active {
     transform: scale(0.97);
 }

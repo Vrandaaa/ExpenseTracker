@@ -6,28 +6,46 @@ import { useEffect } from 'react';
 export default function AuthContextProvider({ children }) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [authError, setAuthError] = useState(null);
     useEffect(() => {
         checkAuth();
     }, []);
 
 
     async function checkAuth() {
+        setLoading(true);
         try {
+            setAuthError(null);
             const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/auth/me`,
                 {
                     credentials: "include"
                 }
             );
             const data = await response.json();
-            if (data.success) {
-                setUser(data.user);
-            }
-            else {
+            if (response.status === 401) {
                 setUser(null);
+                return { success: false, authenticated: false };
             }
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to verify your session."
+                );
+            }
+            if (!data.success) {
+                setUser(null);
+                return { success: false, authenticated: false };
+            }
+            setUser(data.user);
+            return { success: true, authenticated: true };
         } catch (error) {
-            console.log("Authentication check failed:", error);
-            setUser(null);
+            console.error("Authentication check failed:", error);
+
+            setAuthError(
+                "Unable to connect to the server. Check your internet connection and try again."
+            );
+
+            // Preserve the current user state on network/server failure.
+            return { success: false, networkError: true };
         } finally {
             setLoading(false);
         }
@@ -52,7 +70,7 @@ export default function AuthContextProvider({ children }) {
                     message: data.message || "Login failed",
                 }
             }
-          
+
             await checkAuth();
             return {
                 success: true,
@@ -114,22 +132,24 @@ export default function AuthContextProvider({ children }) {
             console.log(data);
             if (!response.ok) {
                 return {
-                    success : false,
+                    success: false,
                     message: data.message || "Logout failed",
                 };
             }
 
             setUser(null);
-            return { 
-                success: true, 
-                data, 
+            return {
+                success: true,
+                data,
             };
 
         } catch (error) {
             console.log("Logout error ->", error);
 
-            return { success: false,
-             message: "Server error is there.", };
+            return {
+                success: false,
+                message: "Server error is there.",
+            };
         }
     }
 
@@ -139,7 +159,8 @@ export default function AuthContextProvider({ children }) {
         login,
         logout,
         signup,
-        // checkAuth
+        authError,
+        checkAuth,
     }
 
     return (

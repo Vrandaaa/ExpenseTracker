@@ -1,6 +1,10 @@
 const mongoose =  require("mongoose");
 const UserData = require("./UserData");
-
+const allowedCategories = [
+    "Food", "Shopping", "Transport", "Bills",
+    "Entertainment", "Health", "Education",
+    "Salary", "Investment", "Other"
+];
 const transactionSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
@@ -11,10 +15,18 @@ const transactionSchema = new mongoose.Schema({
         type:String,
         required:true,
         trim:true,
+        maxlength: [100, "Title cannot exceed 100 characters."],
+    },
+    category:{
+        type:String,
+        required:true,
+        trim:true,
+        enum: allowedCategories,
     },
     amount:{
         type:Number,
         required:true,
+        min: [0.01, "Amount must be greater than zero."],
     },
     type:{
         type:String,
@@ -39,4 +51,9 @@ const transactionSchema = new mongoose.Schema({
     }
 })
 
-module.exports = mongoose.model("transactionData" , transactionSchema);
+const TransactionData = mongoose.model("transactionData", transactionSchema);
+
+module.exports = {
+    TransactionData,
+    allowedCategories
+};

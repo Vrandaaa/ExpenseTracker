@@ -1,6 +1,6 @@
 .expenseTrendCard {
     width: 100%;
-    height: 350px;
+    height: 450px;
     background: #FFFFFF;
     border-radius: 18px;
     margin-top: 1.5rem;
@@ -95,12 +95,67 @@ h3 {
     overflow: visible;
 }
 
+.trendScrollContent {
+    width: 100%;
+}
+
+.trendControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.trendControls .periodToggle {
+    display: flex;
+    gap: 6px;
+    background: #F1F4F8;
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.trendControls .periodToggle button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: transparent;
+    color: #52606D;
+    cursor: pointer;
+}
+
+.trendControls .periodToggle button.active {
+    background: #FFFFFF;
+    color: #2F3A45;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.trendControls select {
+    padding: 8px 12px;
+    border: 1px solid #E1E5EA;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #2F3A45;
+}
+
+.trendScrollWrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.trendScrollContent {
+    width: 100%;
+    min-width: 600px;
+}
 /* Mobile */
 
 @media (max-width: 768px) {
 
     .expenseTrendCard {
-        height: 360px;
+        height: 400px;
         padding: 1rem;
     }
 
@@ -110,5 +165,47 @@ h3 {
 
     .expenseTrendTitle {
         font-size: 16px;
+    }
+
+    .trendControls {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .trendControls .periodToggle {
+        width: 60%;
+        gap: 1px;
+        padding: 2px;
+    }
+
+    .trendControls .periodToggle button {
+        flex: 1;
+    }
+
+    .trendControls select {
+        width: 30%;
+        padding: 4px 6px;
+    }
+
+    .trendScrollContent {
+        width: 600px;
+    }
+
+      .trendScrollContent.dailyChart {
+        width: 600px;
+    }
+
+    .trendScrollContent.periodChart {
+        width: 450px;
+    }
+}
+
+@media (max-width: 480px) {
+    .trendScrollContent.dailyChart {
+        width: 550px;
+    }
+
+    .trendScrollContent.periodChart {
+        width: 380px;
     }
 }

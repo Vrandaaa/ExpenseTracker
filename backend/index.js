@@ -1,16 +1,16 @@
 const express = require("express");
-const app = express(); 
+const app = express();
 const cookieParser = require("cookie-parser");
 require("dotenv").config();
 var cors = require("cors");
 const dbConnect = require("./config/database");
 const routes = require("./routes/userRoutes");
 const transactionRoutes = require("./routes/transactionRoutes")
-dbConnect();
+
 const PORT = process.env.PORT || 3000;
 
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CLIENT_URL,
     credentials: true
 }));
 
@@ -18,12 +18,22 @@ app.use(express.json());
 app.use(cookieParser())
 app.use("/api/v1/auth", routes);
 app.use("/api/v1/transaction", transactionRoutes);
-app.listen(PORT, ()=>{
-    console.log("server is sucessfully running at port ", PORT);
-})
+const startServer = async () => {
+    try {
+        await dbConnect();
+        app.listen(PORT, () => {
+            console.log("server is sucessfully running at port ", PORT);
+        })
+    } catch (error) {
+        console.error("Server startup failed:", error);
+        process.exit(1);
+    }
+}
 
 
 
-app.get('/',(req,res)=>{
+
+app.get('/', (req, res) => {
     res.send("This is home page baby!");
-})
+});
+startServer();

@@ -11,6 +11,7 @@ export default function TransactionContextProvider({ children }) {
 
     const addTransaction = async (transaction) => {
         try {
+            console.log(transaction , "inside add transaction");
             const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/transaction/create`,
                 {
                     method: "POST",
@@ -36,9 +37,10 @@ export default function TransactionContextProvider({ children }) {
             throw error;
         }
     }
-    const getTrsansaction = async () => {
+    const getTransactions = async () => {
         try {
-            setTransactionsLoading(true)
+            setTransactionsLoading(true);
+            setTransactionError(null);
             const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/transaction/transactions`,
                 {
                     method: "GET",
@@ -52,15 +54,15 @@ export default function TransactionContextProvider({ children }) {
             if (!response.ok) {
                 throw new Error(data.message || "Failed to fetch transactions");
             }
-            setTransactions(data.transaction);
+            setTransactions(data.transaction || []);
 
         } catch (error) {
             console.log("Error fetching transactions:", error);
-
             setTransactionError(
                 error.message || "Something went wrong while loading transactions."
             );
-        } finally{
+
+        } finally {
             setTransactionsLoading(false);
         }
     }
@@ -108,7 +110,7 @@ export default function TransactionContextProvider({ children }) {
             }
             setTransactions(prev =>
                 prev.map(transaction =>
-                    transaction.id === id
+                    transaction._id === id
                         ? data.updatedTransaction
                         : transaction
                 )
@@ -126,18 +128,21 @@ export default function TransactionContextProvider({ children }) {
         updateTransaction,
         transactionsLoading,
         transactionError,
+        getTransactions,
     };
 
     useEffect(() => {
-        if (!loading && user) { getTrsansaction(); }
+        if (!loading && user) { getTransactions(); }
 
-        if(!loading && !user) { setTransactions([]);}
+        if (!loading && !user) {
+            setTransactions([]);
+            setTransactionError(null);
+            setTransactionsLoading(false);
+        }
     }, [user, loading]);
 
 
     return (<TransactionContext.Provider value={value}>
         {children}
     </TransactionContext.Provider>);
-
-
 }

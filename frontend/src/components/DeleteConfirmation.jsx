@@ -4,12 +4,13 @@ const DeleteConfirmation = ({
   isOpen,
   onClose,
   onConfirm,
+  isDeleting = false,
   title = "Delete Transaction",
   message = "Are you sure you want to delete this transaction? This action cannot be undone."
 }) => {
 
   if (!isOpen) return null;
-
+  
   return (
     <div className="deleteOverlay">
 
@@ -29,6 +30,7 @@ const DeleteConfirmation = ({
           <button
             onClick={onClose}
             className="cancelBtn"
+            disabled={isDeleting}
           >
             Cancel
           </button>
@@ -37,8 +39,9 @@ const DeleteConfirmation = ({
           <button
             onClick={onConfirm}
             className="deleteBtn"
+            disabled={isDeleting}
           >
-            Delete
+            {isDeleting ? "Deleting..." : "Delete"}
           </button>
 
         </div>

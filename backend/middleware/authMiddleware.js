@@ -15,10 +15,10 @@ const auth = (req, res, next) => {
             const payload = jwt.verify(token, process.env.JWT_SECRET);
             req.user = payload;
         } catch (error) {
-            return res.status(400).json({
+            return res.status(401).json({
                 success: false,
-                message: "Invalid token.",
-                error: error,
+                message: "Session Expired.",
+                // error: error,
             });
         }
         next();
@@ -40,9 +40,9 @@ const getMe = async(req, res) => {
         const user = await UserData.findById(req.user.id).select("-password");
         //keeps password excluded
         if (!user) {
-            return res.status(404).json({
+            return res.status(401).json({
                 success: false,
-                message: "User not found"
+                message: "Session is no longer valid. Please log in again."
             });
         }
 

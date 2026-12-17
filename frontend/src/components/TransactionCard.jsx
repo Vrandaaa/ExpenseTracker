@@ -1,4 +1,3 @@
-import React from 'react'
 import './TransactionCard.css'
 import TransactionRecords from './TransactionRecords'
 import { useState } from 'react'
@@ -37,14 +36,14 @@ const TransactionCard = (props) => {
           ) : (
             visibleTransactions.map((i) => (
               <TransactionRecords
-                key={i.id}
+                key={i._id}
                 id={i._id}
                 title={i.title}
                 amount={i.amount}
-                icon={i.emoji}
+                emoji={i.emoji}
                 date={i.date}
                 type={i.type}
-              // category={i.category}
+                category={i.category}
               />
             ))
           )

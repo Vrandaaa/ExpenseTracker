@@ -18,7 +18,7 @@ const Expense = () => {
   function addTransactionHandler() {
     setShowForm(prev => !prev)
   }
-  const { transactions } = useContext(TransactionContext);
+  const { transactions, transactionsLoading, transactionError } = useContext(TransactionContext);
   const expenseTransacions = transactions.filter(item => item.type === 'expense');
   const { incomeAmount, expenseAmount, balance, savings } = useFinanceStats();
 
@@ -42,14 +42,20 @@ const Expense = () => {
           {showForm && <TransactionForm fixedType="Expense" />}
         </div>
         <ExpenseTrend />
-        <TransactionCard 
-          title={'Recent Expenses'} 
-          data={expenseTransacions} 
-          grid={true}
-          showButton={true}
+        {transactionsLoading ? (
+          <p>Loading your expenses...</p>
+        ) : transactionError ? (
+          <p>{transactionError}</p>
+        ) : (
+          <TransactionCard
+            title={'Recent Expenses'}
+            data={expenseTransacions}
+            grid={true}
+            showButton={true}
           />
+        )}
       </div>
-      
+
     </div>
   )
 }

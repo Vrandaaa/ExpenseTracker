@@ -1,28 +1,46 @@
-const TransactionData = require("../models/TransactionData");
+const {TransactionData} = require("../models/TransactionData");
+const validateTransaction = require("../utils/validateTransaction");
+const mongoose = require("mongoose");
 const createTransaction = async (req, res) => {
-    console.log("Create transaction called");
     try {
-        const { title, amount, type, date, icon } = req.body;
+        const errorMessage = validateTransaction(req.body);
+
+        if (errorMessage) {
+            return res.status(400).json({
+                success: false,
+                message: errorMessage,
+            });
+        }
+        const { title, category, amount, type, date, emoji } = req.body;
+
         const newTransaction = await TransactionData.create({
             userId: req.user.id,
             title,
+            category,
             amount,
-            type : type.toLowerCase(),
+            type: type.toLowerCase(),
             date: date,
-            emoji : icon,
+            emoji: emoji,
         });
-        
+
         return res.status(200).json({
             success: true,
-            messgae: "Transaction created successfully",
+            message: "Transaction created successfully",
             data: newTransaction,
         });
     } catch (error) {
-        console.log(error)
+        if (error.name === "ValidationError") {
+            return res.status(400).json({
+                success: false,
+                message: error.message,
+            });
+        }
+
+        console.error("Create transaction error:", error);
+
         return res.status(500).json({
             success: false,
-            error: error.message,
-            message: "there is some error"
+            message: "Unable to create transaction.",
         });
     }
 };
@@ -45,6 +63,12 @@ const getTransaction = async (req, res) => {
 
 const deleteTransaction = async (req, res) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid transaction ID.",
+            });
+        }
         const deletedtransaction = await TransactionData.findOneAndDelete({
             userId: req.user.id,
             _id: req.params.id,
@@ -70,41 +94,68 @@ const deleteTransaction = async (req, res) => {
 
 const updateTransaction = async (req, res) => {
     try {
-        const { title, amount, type, emoji, date } = req.body;
-        const updateData = {};
+        const { id } = req.params;
 
-        if (title !== undefined) updateData.title = title;
-        if (amount !== undefined) updateData.amount = amount;
-        if (type !== undefined) updateData.type = type;
-        if (emoji !== undefined) updateData.emoji = emoji;
-        if (date !== undefined) updateData.date = date;
-        updateData.updatedAt = Date.now();
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid transaction ID.",
+            });
+        }
 
-        const updatedTransaction = await TransactionData.findOneAndUpdate({
+        const transaction = await TransactionData.findOne({
+            _id: id,
             userId: req.user.id,
-            _id: req.params.id,
-        },
-            updateData,
-            {
-                new: true
-            }
+        });
 
-        );
-        if (!updatedTransaction) {
+        if (!transaction) {
             return res.status(404).json({
                 success: false,
-                message: "Transaction not found."
-            })
+                message: "Transaction not found.",
+            });
         }
+
+        // Merge existing values with the new values
+        const updatedData = {
+            title: req.body.title ?? transaction.title,
+            category: req.body.category ?? transaction.category,
+            amount: req.body.amount ?? transaction.amount,
+            type: req.body.type ?? transaction.type,
+            date: req.body.date
+                ?? transaction.date.toISOString().slice(0, 10),
+            emoji: req.body.emoji ?? transaction.emoji,
+        };
+
+        const errorMessage = validateTransaction(updatedData);
+
+        if (errorMessage) {
+            return res.status(400).json({
+                success: false,
+                message: errorMessage,
+            });
+        }
+
+        transaction.title = updatedData.title.trim();
+        transaction.category = updatedData.category.trim();
+        transaction.amount = Number(updatedData.amount);
+        transaction.type = updatedData.type.toLowerCase();
+        transaction.date = updatedData.date;
+        transaction.emoji = updatedData.emoji.trim();
+
+        const updatedTransaction = await transaction.save();
+
         return res.status(200).json({
             success: true,
-            message: "updated",
-            updatedTransaction: updatedTransaction
+            message: "Transaction updated successfully.",
+            updatedTransaction,
         });
+
     } catch (error) {
+        console.error("Update transaction error:", error);
+
         return res.status(500).json({
             success: false,
-            message: error.message
+            message: "Unable to update transaction.",
         });
     }
 }

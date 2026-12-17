@@ -13,11 +13,11 @@ import { FaMoneyBillWave } from "react-icons/fa";
 import { FaCreditCard } from "react-icons/fa";
 import IncomeExpenseBarChart from '../../components/charts/IncomeExpenseBarChart'
 import Loading from '../../components/Loading'
-import TransactionError from '../../components/TransactionError'
+import ErrorState from '../../components/ErrorState'
 import { AuthContext } from '../../Context/AuthContext'
 const Home = () => {
   const [showForm, setShowForm] = useState(false)
-  const { transactions , transactionsLoading, transactionError } = useContext(TransactionContext);
+  const { transactions , transactionsLoading, transactionError, getTransactions, } = useContext(TransactionContext);
   const {user} = useContext(AuthContext);
 
   function addTransactionHandler() {
@@ -30,7 +30,12 @@ const Home = () => {
   }
 
   if(transactionError){
-    return <TransactionError/>
+     return (
+        <ErrorState
+            message={transactionError}
+            onRetry={getTransactions}
+        />
+    );
   }
 
   return (
@@ -39,9 +44,9 @@ const Home = () => {
       <div className='contentSide'>
         <p>Welcome back , <span className='userName'>{user.name}!</span></p>
         <div className='cardsContainer'>
-          <Card title="Total Balance" amount={balance} path="/home" icon={<FaWallet size={25}/>}/>
-          <Card title="Expense" amount={expenseAmount} path="/expense" icon={<FaCreditCard  size={25}/>}/>
-          <Card title="Income" amount={incomeAmount} path="/income" icon={<FaMoneyBillWave  size={25}/>}/>
+          <Card title="Total Balance" amount={balance} path="/home" icon = {<FaWallet size={25}/>}/>
+          <Card title="Expense" amount={expenseAmount} path="/expense" icon = {<FaCreditCard  size={25}/>}/>
+          <Card title="Income" amount={incomeAmount} path="/income" icon = {<FaMoneyBillWave  size={25}/>}/>
         </div>
         <div className='space'>
           <ActionCard

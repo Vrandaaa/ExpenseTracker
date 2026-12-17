@@ -1,4 +1,3 @@
-import React from 'react'
 import { useState, useContext } from 'react'
 import NavBar from '../../components/NavBar'
 import ActionCard from '../../components/ActionCard'
@@ -17,7 +16,7 @@ const Income = () => {
   function addTransactionHandler() {
     setShowForm(prev => !prev)
   }
-  const { transactions } = useContext(TransactionContext);
+  const { transactions, transactionsLoading, transactionError, } = useContext(TransactionContext);
   const incomeTransacions = transactions.filter(item => item.type === 'income');
   const { incomeAmount, expenseAmount, balance, savings } = useFinanceStats();
   return (
@@ -38,16 +37,22 @@ const Income = () => {
         <IncomeTrend />
         <div className='transactionAndChart'>
           <div className='transactionSection'>
-            <TransactionCard
-              title={'Recent Incomes'}
-              data={incomeTransacions}
-              grid={true}
-              showButton={true}
-            />
+            {transactionsLoading ? (
+              <p>Loading your incomes...</p>
+            ) : transactionError ? (
+              <p>{transactionError}</p>
+            ) : (
+              <TransactionCard
+                title={'Recent Incomes'}
+                data={incomeTransacions}
+                grid={true}
+                showButton={true}
+              />
+            )}
           </div>
         </div>
 
-        
+
       </div>
 
     </div>

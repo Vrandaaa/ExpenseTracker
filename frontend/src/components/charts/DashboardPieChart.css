@@ -1,16 +1,11 @@
 .dashboardPieChart {
     width: 100%;
     box-sizing: border-box;
-
     background: #FFFFFF;
     border-radius: 20px;
-
     padding: 1rem 1.2rem;
-
     margin-top: 1.5rem;
-
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-
     transition: box-shadow 0.2s ease;
 }
 
@@ -24,18 +19,14 @@
 .chartHeading {
     display: flex;
     align-items: center;
-
     padding-bottom: 0.8rem;
-
     border-bottom: 1px solid #ECECEC;
 }
 
 .chartHeading h3 {
     margin: 0;
-
     font-size: 18px;
     font-weight: 600;
-
     color: #2F3A45;
 }
 
@@ -44,30 +35,91 @@
 
 .chartWrapper {
     width: 100%;
-    height: 375px;
+    height: 302px;
     flex: 1;
-    /* min-height: 0; */
     margin: 0;
 }
 
 
-/* Legend */
+/* Chart Controls */
 
-.recharts-legend-wrapper {
-    font-size: 13px;
+.chartControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px;
 }
 
-.recharts-default-legend {
-    display: flex !important;
-    justify-content: center;
+.periodToggle {
+    display: flex;
+    gap: 6px;
+    background: #F1F4F8;
+    padding: 4px;
+    border-radius: 10px;
 
-    gap: 18px;
 }
 
-.recharts-legend-item-text {
-    color: #52606D !important;
-
+.periodToggle button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: transparent;
+    color: #52606D;
+    cursor: pointer;
     font-weight: 500;
+}
+
+.periodToggle button.active {
+    background: #FFFFFF;
+    color: #2F3A45;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.dateSelectors {
+    display: flex;
+    gap: 8px;
+}
+
+.dateSelectors select {
+    padding: 8px 12px;
+    border: 1px solid #E1E5EA;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #52606D;
+    cursor: pointer;
+    outline: none;
+}
+
+
+/* Custom Category Legend */
+
+.customLegend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 8px;
+    padding: 12px 4px;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    min-width: 0;
+}
+
+.legendColor {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.legendItem strong {
+    margin-left: auto;
+    color: #2F3A45;
 }
 
 
@@ -79,38 +131,31 @@
 
 .recharts-default-tooltip {
     border-radius: 12px !important;
-
     border: none !important;
-
     background: #FFFFFF !important;
-
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
 }
 
 .recharts-tooltip-label {
     color: #2F3A45 !important;
-
     font-weight: 600;
 }
 
 
-/* Empty state */
+/* Empty State */
 
 .noChartData {
     height: 100px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     color: #7B8794;
-
     font-size: 14px;
     font-weight: 500;
 }
 
 
-/* Responsive */
+/* Tablet Responsive */
 
 @media (max-width: 768px) {
 
@@ -128,21 +173,90 @@
 }
 
 
+/* Mobile Responsive */
+
+
+/* Mobile Responsive */
+
 @media (max-width: 480px) {
 
     .dashboardPieChart {
         border-radius: 16px;
+        padding: 12px;
+        overflow: hidden;
     }
 
-    .chartWrapper {
-        height: 240px;
+    /* Chart heading */
+    .chartHeading h3 {
+        font-size: 16px;
     }
 
-    .recharts-default-legend {
+    /* Controls */
+    .chartControls {
+        flex-direction: column;
+        align-items: stretch;
         gap: 10px;
+        margin: 12px 0;
     }
 
-    .recharts-legend-item-text {
-        font-size: 12px;
+    .periodToggle {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .periodToggle button {
+        flex: 1;
+        width: auto;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .dateSelectors {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .dateSelectors select {
+        flex: 1;
+        min-width: 0;
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    /* Donut chart */
+    .chartWrapper {
+        width: 100%;
+        height: 260px;
+        min-width: 0;
+    }
+
+    /* Category legend */
+    .customLegend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 6px;
+        padding: 10px 2px;
+    }
+
+    .legendItem {
+        font-size: 11px;
+        gap: 4px;
+    }
+
+    .legendColor {
+        width: 9px;
+        height: 9px;
+    }
+
+    .legendItem strong {
+        font-size: 11px;
+    }
+
+    /* Empty state */
+    .noChartData {
+        min-height: 100px;
+        text-align: center;
+        font-size: 13px;
+        padding: 0 8px;
     }
 }

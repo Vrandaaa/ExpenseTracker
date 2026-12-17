@@ -33,10 +33,8 @@ const LoginSignup = () => {
 
   //password must contain 8 charaters and captial,small,digits and special combination
   function validatePassword(val) {
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^])[A-Za-z\d@$!%*?&#^]{8,}$/;
-    const isCorrectPass = passwordRegex.test(val);
-    return isCorrectPass;
-
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    return passwordRegex.test(val);
   }
 
   //passwords and emial should not be empty, then calling the validateEmail and validatePassword functions to check.
@@ -53,7 +51,7 @@ const LoginSignup = () => {
       toast.error("please enter password.")
       return false;
     }
-    if (!validatePassword(password)) {
+    if (!isLogin && !validatePassword(password)) {
       toast.error("Password must be 8+ characters with uppercase, lowercase, number, and special character.");
       return false;
     }
@@ -121,7 +119,6 @@ const LoginSignup = () => {
         password: password,
         name: name,
       }
-      console.log("Sending this to signup API -> ", obj);
       const result = await signup(obj);
       if (result.success) {
         toast.success("SignUp Successfull!")// everything works fine a toast for successfull signup
@@ -154,7 +151,7 @@ const LoginSignup = () => {
                   <input type={!showPassword ? "password" : "text"} placeholder='Enter Password' value={password} onChange={(e) => setPassword(e.target.value)} />
                   <span className='eyeIcon' onClick={() => setShowPassword(!showPassword)}> {showPassword ? <FaEye /> : <FaEyeSlash />}</span>
                 </div>
-                <a href='#'>Forgot Passoword?</a>
+                {/* <a href='#'>Forgot Passoword?</a> */}
                 <button className='submitBtn' type='submit' disabled={isLoggingIn || !email.trim() || !password}>{isLoggingIn ? "Logging in..." : "Login"}</button>
                 <a href='#'>New user? Please - <span onClick={() => setIsLogin(false)}>SignUp</span></a>
 
