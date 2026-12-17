@@ -3,7 +3,7 @@ export const TransactionContext = createContext();
 import { AuthContext } from "./AuthContext";
 
 export default function TransactionContextProvider({ children }) {
-    console.log("context loaded")
+    // console.log("context loaded")
     const { user, loading } = useContext(AuthContext);
     const [transactions, setTransactions] = useState([]);
     const [transactionsLoading, setTransactionsLoading] = useState(true);
@@ -11,7 +11,7 @@ export default function TransactionContextProvider({ children }) {
 
     const addTransaction = async (transaction) => {
         try {
-            console.log(transaction , "inside add transaction");
+            // console.log(transaction , "inside add transaction");
             const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/transaction/create`,
                 {
                     method: "POST",
@@ -24,7 +24,7 @@ export default function TransactionContextProvider({ children }) {
             );
 
             const data = await response.json();
-            console.log(data.data);
+            // console.log(data.data);
             if (!response.ok) {
                 throw new Error(data.message || "There is some error sorry");
             }
@@ -33,7 +33,7 @@ export default function TransactionContextProvider({ children }) {
                 data.data
             ]);
         } catch (error) {
-            console.log("Error adding transaction:", error);
+            // console.log("Error adding transaction:", error);
             throw error;
         }
     }
@@ -57,7 +57,7 @@ export default function TransactionContextProvider({ children }) {
             setTransactions(data.transaction || []);
 
         } catch (error) {
-            console.log("Error fetching transactions:", error);
+            // console.log("Error fetching transactions:", error);
             setTransactionError(
                 error.message || "Something went wrong while loading transactions."
             );
@@ -87,7 +87,7 @@ export default function TransactionContextProvider({ children }) {
             );
 
         } catch (error) {
-            console.log("Error deleteting transactions:", error);
+            // console.log("Error deleteting transactions:", error);
             throw error;
         }
     }
@@ -117,7 +117,7 @@ export default function TransactionContextProvider({ children }) {
             );
 
         } catch (error) {
-            console.log("Error updating transactions:", error);
+            // console.log("Error updating transactions:", error);
             throw error;
         }
     }

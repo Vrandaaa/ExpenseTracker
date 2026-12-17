@@ -23,7 +23,7 @@ const createTransaction = async (req, res) => {
             emoji: emoji,
         });
 
-        return res.status(200).json({
+        return res.status(201).json({
             success: true,
             message: "Transaction created successfully",
             data: newTransaction,
@@ -51,12 +51,11 @@ const getTransaction = async (req, res) => {
         return res.status(200).json({
             success: true,
             transaction: transactions,
-            extra_message: "I'm in here executing"
         })
     } catch (error) {
         return res.status(500).json({
             success: false,
-            message: error.message,
+            message: "Unable to fetch transactions.",
         });
     }
 };
@@ -87,7 +86,7 @@ const deleteTransaction = async (req, res) => {
     } catch (error) {
         return res.status(500).json({
             success: false,
-            message: error.message,
+            message: "Unable to delete transaction.",
         });
     }
 }

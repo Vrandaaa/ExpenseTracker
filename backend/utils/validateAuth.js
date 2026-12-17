@@ -18,7 +18,7 @@ const validateSignup = ({ name, email, password }) => {
         return "Please enter a valid email address.";
     }
 
-    if (password.length < 8) {
+    if (typeof password !== "string" || password.length < 8) {
         return "Password must contain at least 8 characters.";
     }
 
@@ -36,10 +36,6 @@ const validateSignup = ({ name, email, password }) => {
 
     if (!/[^A-Za-z0-9]/.test(password)) {
         return "Password must contain at least one special character.";
-    }
-
-    if (password.length < 8) {
-        return "Password must contain at least 8 characters.";
     }
 
     // bcrypt only processes a maximum of 72 UTF-8 bytes

@@ -23,7 +23,9 @@ const TransactionForm = ({ fixedType = "" }) => {
         "Investment",
         "Other"
     ];
+
     const [isSubmitting, setIsSubmitting] = useState(false);
+    
     function closeBtnHandler() {
         setShowForm(prev => !prev);
     }
@@ -36,6 +38,14 @@ const TransactionForm = ({ fixedType = "" }) => {
         category: "",
         date: ""
     });
+
+    const isFormFilled =
+    formData.emoji.trim() !== "" &&
+    formData.title.trim() !== "" &&
+    formData.category.trim() !== "" &&
+    formData.amount.trim() !== "" &&
+    formData.type.trim() !== "" &&
+    formData.date !== "";
 
     function validateForm() {
 
@@ -124,7 +134,7 @@ const TransactionForm = ({ fixedType = "" }) => {
             setEmoji(null);
         }
         catch (error) {
-            console.log("Transaction error:", error);
+            // console.log("Transaction error:", error);
             toast.error(error.message || "Failed to add transaction.");
         }
 
@@ -194,7 +204,7 @@ const TransactionForm = ({ fixedType = "" }) => {
                     <label>Date</label>
                     <input type='date' name='date' max={today} onChange={handleChange} value={formData.date} />
 
-                    <button className='addBtn' type='submit' disabled={isSubmitting}>
+                    <button className='addBtn' type='submit' disabled={!isFormFilled || isSubmitting}>
                         {isSubmitting ? "Adding..." : "Add Transaction"}
                     </button>
 

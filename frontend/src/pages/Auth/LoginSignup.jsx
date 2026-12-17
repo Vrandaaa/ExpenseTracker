@@ -88,7 +88,7 @@ const LoginSignup = () => {
         toast.error(result.message);
       }
     } catch (error) {
-      console.log("Login error:", error);
+      // console.log("Login error:", error);
       toast.error("Something went wrong. Please try again.");
     } finally {
       setIsLoggingIn(false);
@@ -129,7 +129,7 @@ const LoginSignup = () => {
         toast.error(result.message);
       }
     } catch (error) {
-      console.log("Signup error:", error);
+      // console.log("Signup error:", error);
       toast.error("Something went wrong. Please try again.");
     } finally {
       setIsLoggingIn(false);

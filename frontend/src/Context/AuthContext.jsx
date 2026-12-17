@@ -77,7 +77,7 @@ export default function AuthContextProvider({ children }) {
                 data
             };
         } catch (error) {
-            console.log("login error ->", error)
+            // console.log("login error ->", error)
             return {
                 success: false,
                 message: "Server error is there."
@@ -111,7 +111,7 @@ export default function AuthContextProvider({ children }) {
             };
             // return response;
         } catch (error) {
-            console.log("SignUp error ->", error)
+            // console.log("SignUp error ->", error)
             return {
                 success: false,
                 message: "Server error is there."
@@ -129,7 +129,7 @@ export default function AuthContextProvider({ children }) {
                 }
             );
             const data = await response.json();
-            console.log(data);
+            // console.log(data);
             if (!response.ok) {
                 return {
                     success: false,
@@ -144,7 +144,7 @@ export default function AuthContextProvider({ children }) {
             };
 
         } catch (error) {
-            console.log("Logout error ->", error);
+            // console.log("Logout error ->", error);
 
             return {
                 success: false,

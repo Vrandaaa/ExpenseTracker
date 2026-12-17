@@ -218,7 +218,14 @@
 
 }
 
+.addBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
+.addBtn:disabled:hover {
+    background: #A8C5DA;
+}
 
 /* ==========================
    TABLET

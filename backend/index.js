@@ -2,7 +2,7 @@ const express = require("express");
 const app = express();
 const cookieParser = require("cookie-parser");
 require("dotenv").config();
-var cors = require("cors");
+const cors = require("cors");
 const dbConnect = require("./config/database");
 const routes = require("./routes/userRoutes");
 const transactionRoutes = require("./routes/transactionRoutes")
@@ -20,6 +20,9 @@ app.use("/api/v1/auth", routes);
 app.use("/api/v1/transaction", transactionRoutes);
 const startServer = async () => {
     try {
+        if (!process.env.JWT_SECRET || !process.env.CLIENT_URL) {
+            throw new Error("Missing required environment variables.");
+        }
         await dbConnect();
         app.listen(PORT, () => {
             console.log("server is sucessfully running at port ", PORT);

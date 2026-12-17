@@ -16,7 +16,6 @@ const TransactionRecords = (props) => {
         try {
             setIsDeleting(true);
             await deleteTransaction(props.id);
-            // console.log("this is the id", props.id)
             toast.success("Transaction deleted successfully");
             setShowDeleteModal(false);
         }

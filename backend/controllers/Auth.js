@@ -45,11 +45,17 @@ const signUpHandler = async (req, res) => {
         const user = await UserData.create({
             name: name, email: email, password: hashedPassword
         })
-        return res.status(200).json({
+        return res.status(201).json({
             success: true,
-            message: "Entry created in database "
+            message: "Account created successfully."
         })
     } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({
+                success: false,
+                message: "User already exists."
+            });
+        }
         console.error("Signup error:", error);
 
         return res.status(500).json({
@@ -76,7 +82,7 @@ const loginHandler = async (req, res) => {
         if (!user) {
             return res.status(401).json({
                 success: false,
-                message: "New user please signup first."
+                message: "Invalid email or password."
             })
         }
 

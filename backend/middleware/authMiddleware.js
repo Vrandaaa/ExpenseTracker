@@ -1,6 +1,5 @@
 const jwt = require("jsonwebtoken");
 const UserData =  require("../models/UserData");
-require("dotenv").config();
 
 const auth = (req, res, next) => {
     try {
@@ -26,7 +25,6 @@ const auth = (req, res, next) => {
         return res.status(500).json({
             success: false,
             message: "Something went worng , please try again later.",
-            error: err,
         })
     }
 }
@@ -55,7 +53,6 @@ const getMe = async(req, res) => {
         return res.status(500).json({
             success: false,
             message: "Something went wrong",
-            error: error.message
         });
     }
 };
