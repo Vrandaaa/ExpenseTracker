@@ -1,5 +1,6 @@
 const express = require("express");
 const app = express();
+app.set("trust proxy", 1);
 const cookieParser = require("cookie-parser");
 require("dotenv").config();
 const cors = require("cors");
@@ -34,9 +35,7 @@ const startServer = async () => {
 }
 
 
-
-
 app.get('/', (req, res) => {
-    res.send("This is home page baby!");
+    res.send("This is server page!");
 });
 startServer();

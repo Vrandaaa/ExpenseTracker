@@ -337,6 +337,8 @@
     .menuButton {
         order: 3;
         margin-left: 8px;
+        align-self: center;
+        flex-shrink: 0;
     }
 
     .profileSection,
@@ -399,8 +401,12 @@
         display: none;
     }
 
-    .NavbarContainer:not(.collapsed) .links {
+    .NavbarContainer.collapsed .links {
         display: block;
+    }
+
+    .NavbarContainer:not(.collapsed) .links {
+        display: none;
     }
 
     .links a,

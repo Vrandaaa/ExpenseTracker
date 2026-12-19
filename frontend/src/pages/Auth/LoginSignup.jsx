@@ -1,5 +1,4 @@
-// import React from 'react';
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import './Auth.css'
 import bill from '../../assets/bill.jpg'
 import money from '../../assets/money.jpg'
@@ -8,7 +7,6 @@ import 'react-toastify/dist/ReactToastify.css'
 import { useNavigate } from 'react-router-dom'
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { AuthContext } from '../../Context/AuthContext';
-// import { useEffect } from 'react';
 
 
 const LoginSignup = () => {
@@ -20,8 +18,23 @@ const LoginSignup = () => {
   const [confirmPassword, setConfirmPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const { login, signup } = useContext(AuthContext);
+  const { login, signup, verifyEmail, resendOTP } = useContext(AuthContext);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false); //Decides whether to show signup or OTP screen
+  const [showVerification, setShowVerification] = useState(false); //Decides whether to show signup or OTP screen
+  const [otp, setOtp] = useState(""); //Stores the code entered by the user
+  const [isResending, setIsResending] = useState(false); //Prevents repeated resend requests
+  const [resendTimer, setResendTimer] = useState(60);
+
+  useEffect(() => {
+    if (!showVerification || resendTimer <= 0) return;
+
+    const timer = setTimeout(() => {
+      setResendTimer((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [showVerification, resendTimer]);
 
 
   //checking if the entered email is in correct format or not
@@ -79,7 +92,7 @@ const LoginSignup = () => {
       }
       const result = await login(obj);// calling the login function in AuthContext and change isLogged in value to true
       if (result.success) {
-        toast.success("Login Successfull!")
+        // toast.success("Login Successfull!")
         setTimeout(() => {
           navigate("/home");
         }, 1000);
@@ -121,9 +134,15 @@ const LoginSignup = () => {
       }
       const result = await signup(obj);
       if (result.success) {
-        toast.success("SignUp Successfull!")// everything works fine a toast for successfull signup
-        setIsLogin(true);
-        toast.info("Please Login.");
+        if (result.data.emailSent) {
+          toast.success("Verification code sent to your email!");
+        } else {
+          toast.error(result.data.message);
+        }
+
+        setOtp("");
+        setResendTimer(60);
+        setShowVerification(true);
       }
       else {
         toast.error(result.message);
@@ -135,47 +154,232 @@ const LoginSignup = () => {
       setIsLoggingIn(false);
     }
   }
+
+  async function verifyOTPHandler(e) {
+    e.preventDefault();
+
+    if (!/^\d{6}$/.test(otp)) {
+      toast.error("Please enter a valid 6-digit OTP.");
+      return;
+    }
+
+    if (isVerifying) return;
+
+    setIsVerifying(true);
+
+    try {
+      const result = await verifyEmail({
+        email,
+        otp
+      });
+
+      if (result.success) {
+        toast.success("Email verified successfully!");
+
+        setShowVerification(false);
+        setIsLogin(true);
+        setPassword("");
+        setConfirmPassword("");
+        setOtp("");
+
+      } else {
+        toast.error(result.message);
+      }
+
+    } catch (error) {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsVerifying(false);
+    }
+  }
+
+
+  async function resendOTPHandler() {
+    if (isResending) return;
+
+    setIsResending(true);
+
+    try {
+      const result = await resendOTP(email);
+
+      if (result.success) {
+        setOtp("");
+        setResendTimer(60);
+        toast.success("A new verification code has been sent!");
+      } else {
+        toast.error(result.message);
+      }
+
+    } catch (error) {
+      toast.error("Unable to resend OTP. Please try again.");
+    } finally {
+      setIsResending(false);
+    }
+  }
+
   return (
     <div className='wrapper'>
       <div className='left-side'>
         <div className='formContainer'>
-          <div className='buttons'>
-            <button className={isLogin ? 'active' : " "} onClick={() => setIsLogin(true)}>Login</button>
-            <button className={!isLogin ? 'active' : " "} onClick={() => setIsLogin(false)}>Signup</button>
-          </div>
-          {isLogin ?
-            (
-              <form action="" onSubmit={loginHandler} noValidate>
-                <input type="email" placeholder='Enter Email' value={email} onChange={(e) => setEmail(e.target.value)} />
-                <div className='passwordField'>
-                  <input type={!showPassword ? "password" : "text"} placeholder='Enter Password' value={password} onChange={(e) => setPassword(e.target.value)} />
-                  <span className='eyeIcon' onClick={() => setShowPassword(!showPassword)}> {showPassword ? <FaEye /> : <FaEyeSlash />}</span>
-                </div>
-                {/* <a href='#'>Forgot Passoword?</a> */}
-                <button className='submitBtn' type='submit' disabled={isLoggingIn || !email.trim() || !password}>{isLoggingIn ? "Logging in..." : "Login"}</button>
-                <a href='#'>New user? Please - <span onClick={() => setIsLogin(false)}>SignUp</span></a>
+          {!showVerification && (
+            <div className='buttons'>
+              <button className={isLogin ? 'active' : " "} onClick={() => setIsLogin(true)}>Login</button>
+              <button className={!isLogin ? 'active' : " "} onClick={() => setIsLogin(false)}>Signup</button>
+            </div>
+          )}
+          {showVerification ? (
 
-              </form>
-            ) : " "}
+            <form className="otpForm" onSubmit={verifyOTPHandler} noValidate>
 
-          {!isLogin ?
-            (
-              <form action="" onSubmit={signupHandler} noValidate>
-                <input type="text" placeholder='Enter Name' value={name} onChange={(e) => setName(e.target.value)} />
-                <input type="email" placeholder='Enter Email' value={email} onChange={(e) => setEmail(e.target.value)} />
-                <div className='passwordField'>
-                  <input type={showPassword ? 'text' : 'password'} placeholder='Enter Password' value={password} onChange={(e) => setPassword(e.target.value)} />
-                  <span className='eyeIcon' onClick={() => setShowPassword(!showPassword)}> {showPassword ? <FaEye /> : <FaEyeSlash />}</span>
-                </div>
-                <div className='passwordField'>
-                  <input type={showConfirmPassword ? 'text' : 'password'} placeholder='Confirm Password' value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
-                  <span className='eyeIcon' onClick={() => setShowConfirmPassword(!showConfirmPassword)}> {showConfirmPassword ? <FaEye /> : <FaEyeSlash />}</span>
-                </div>
-                <button className='submitBtn' type='submit' disabled={isLoggingIn || !email.trim() || !password || !name.trim() || !confirmPassword}>{isLoggingIn ? "Signing up..." : "SignUp"}</button>
-                <a href='#'>Already a user? Please - <span onClick={() => setIsLogin(true)}>Login</span></a>
-              </form>
-            )
-            : ""}
+              <div className="otpIcon">
+                ✉
+              </div>
+
+              <h2>Verify Your Email</h2>
+
+              <p className="otpDescription">
+                We've sent a 6-digit verification code to your email address.
+              </p>
+
+              <p className="otpEmail">{email}</p>
+
+              <input
+                className="otpInput"
+                type="text"
+                placeholder="Enter 6-digit OTP"
+                value={otp}
+                onChange={(e) => {
+                  const value = e.target.value.replace(/\D/g, "").slice(0, 6);
+                  setOtp(value);
+                }}
+                maxLength={6}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+              />
+
+              <button
+                className="submitBtn otpVerifyBtn"
+                type="submit"
+                disabled={isVerifying || otp.length !== 6}
+              >
+                {isVerifying ? "Verifying..." : "Verify Email"}
+              </button>
+
+              <div className="otpResendSection">
+                <p>Didn't receive the code?</p>
+
+                <button
+                  className="resendBtn"
+                  type="button"
+                  onClick={resendOTPHandler}
+                  disabled={isResending || resendTimer > 0}
+                >
+                  {isResending
+                    ? "Sending..."
+                    : resendTimer > 0
+                      ? `Resend OTP in ${String(Math.floor(resendTimer / 60)).padStart(2, "0")}:${String(resendTimer % 60).padStart(2, "0")}`
+                      : "Resend OTP"
+                  }
+                </button>
+              </div>
+
+            </form>
+
+          ) : isLogin ? (
+            <form action="" onSubmit={loginHandler} noValidate>
+              <input
+                type="email"
+                placeholder="Enter Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+
+              <div className='passwordField'>
+                <input
+                  type={!showPassword ? "password" : "text"}
+                  placeholder='Enter Password'
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <span
+                  className='eyeIcon'
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <FaEye /> : <FaEyeSlash />}
+                </span>
+              </div>
+
+              <button
+                className='submitBtn'
+                type='submit'
+                disabled={isLoggingIn || !email.trim() || !password}
+              >
+                {isLoggingIn ? "Logging in..." : "Login"}
+              </button>
+
+              <a href='#'>
+                New user? Please - <span onClick={() => setIsLogin(false)}>SignUp</span>
+              </a>
+            </form>
+          ) : (
+            <form action="" onSubmit={signupHandler} noValidate>
+              <input
+                type="text"
+                placeholder='Enter Name'
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+
+              <input
+                type="email"
+                placeholder='Enter Email'
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+
+              <div className='passwordField'>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder='Enter Password'
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <span
+                  className='eyeIcon'
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <FaEye /> : <FaEyeSlash />}
+                </span>
+              </div>
+
+              <div className='passwordField'>
+                <input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  placeholder='Confirm Password'
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                />
+                <span
+                  className='eyeIcon'
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                >
+                  {showConfirmPassword ? <FaEye /> : <FaEyeSlash />}
+                </span>
+              </div>
+
+              <button
+                className='submitBtn'
+                type='submit'
+                disabled={isLoggingIn || !email.trim() || !password || !name.trim() || !confirmPassword}
+              >
+                {isLoggingIn ? "Signing up..." : "SignUp"}
+              </button>
+
+              <a href='#'>
+                Already a user? Please - <span onClick={() => setIsLogin(true)}>Login</span>
+              </a>
+            </form>
+          )}
         </div>
       </div>
 

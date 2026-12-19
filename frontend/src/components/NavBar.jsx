@@ -32,6 +32,12 @@ const NavBar = () => {
         }
     }
 
+    function handleNavigation() {
+        if (window.innerWidth <= 768) {
+            setIsCollapsed(false);
+        }
+    }
+
     async function handleLogout() {
         try {
             setLoggingOut(true);
@@ -64,6 +70,7 @@ const NavBar = () => {
                 aria-label="Toggle navigation"
             >
                 <FaBars />
+                
             </button>
 
             {/* Profile Section */}
@@ -104,21 +111,21 @@ const NavBar = () => {
             <nav className="links">
                 <ul>
                     <li>
-                        <NavLink to="/home">
+                        <NavLink to="/home" onClick={handleNavigation}>
                             <FaHome className="navIcon" />
                             <span>Home</span>
                         </NavLink>
                     </li>
 
                     <li>
-                        <NavLink to="/income">
+                        <NavLink to="/income" onClick={handleNavigation}>
                             <FaWallet className="navIcon" />
                             <span>Income</span>
                         </NavLink>
                     </li>
 
                     <li>
-                        <NavLink to="/expense">
+                        <NavLink to="/expense" onClick={handleNavigation}>
                             <FaMoneyBillWave className="navIcon" />
                             <span>Expense</span>
                         </NavLink>

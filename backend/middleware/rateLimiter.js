@@ -1,14 +1,41 @@
 const rateLimit = require("express-rate-limit");
 
-const authLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    limit: 10, // Maximum 10 requests per window
-    message: {
-        success: false,
-        message: "Too many requests. Please try again after 15 minutes."
-    },
-    standardHeaders: true,
-    legacyHeaders: false
-});
+const createLimiter = (limit, message) => {
+    return rateLimit({
+        windowMs: 15 * 60 * 1000,
+        limit,
+        message: {
+            success: false,
+            message
+        },
+        standardHeaders: true,
+        legacyHeaders: false
+    });
+};
 
-module.exports = authLimiter;
+const signupLimiter = createLimiter(
+    5,
+    "Too many signup attempts. Please try again after 15 minutes."
+);
+
+const loginLimiter = createLimiter(
+    10,
+    "Too many login attempts. Please try again after 15 minutes."
+);
+
+const verifyEmailLimiter = createLimiter(
+    5,
+    "Too many verification attempts. Please try again after 15 minutes."
+);
+
+const resendOTPLimiter = createLimiter(
+    3,
+    "Too many OTP requests. Please try again after 15 minutes."
+);
+
+module.exports = {
+    signupLimiter,
+    loginLimiter,
+    verifyEmailLimiter,
+    resendOTPLimiter
+};

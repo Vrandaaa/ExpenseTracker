@@ -51,6 +51,78 @@ export default function AuthContextProvider({ children }) {
         }
     }
 
+    async function verifyEmail(obj) {
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_APP_BASE_URL}/auth/verify-email`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify(obj)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return {
+                    success: false,
+                    message: data.message || "Email verification failed."
+                };
+            }
+
+            return {
+                success: true,
+                data
+            };
+
+        } catch (error) {
+            return {
+                success: false,
+                message: "Unable to connect to the server."
+            };
+        }
+    }
+
+    async function resendOTP(email) {
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_APP_BASE_URL}/auth/resend-otp`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify({ email })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return {
+                    success: false,
+                    message: data.message || "Unable to resend OTP."
+                };
+            }
+
+            return {
+                success: true,
+                data
+            };
+
+        } catch (error) {
+            return {
+                success: false,
+                message: "Unable to connect to the server."
+            };
+        }
+    }
+
     async function login(obj) {
         try {
             const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/auth/login`,
@@ -157,6 +229,8 @@ export default function AuthContextProvider({ children }) {
         loading,
         user,
         login,
+        verifyEmail,
+        resendOTP,
         logout,
         signup,
         authError,

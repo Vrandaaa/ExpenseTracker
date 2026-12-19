@@ -234,6 +234,120 @@ form span {
     transform: rotate(18deg);
 }
 
+/* OTP Verification Window */
+
+.otpForm {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    padding: 35px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.otpIcon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eaf2ff;
+    color: #3867d6;
+    font-size: 30px;
+}
+
+.otpForm h2 {
+    font-size: 25px;
+    margin: 5px 0 0;
+    color: #222;
+}
+
+.otpDescription {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.otpEmail {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3867d6;
+    word-break: break-word;
+    margin: 0;
+}
+
+.otpInput {
+    width: 100%;
+    height: 58px;
+    border: 1.5px solid #d9dfea;
+    border-radius: 10px;
+    outline: none;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 10px;
+    color: #222;
+    transition: 0.3s ease;
+}
+
+.otpInput:focus {
+    border-color: #3867d6;
+    box-shadow: 0 0 0 3px rgba(56, 103, 214, 0.12);
+}
+
+.otpInput::placeholder {
+    font-size: 13px;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: #aaa;
+}
+
+.otpVerifyBtn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.otpResendSection {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.otpResendSection p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.resendBtn {
+    border: none;
+    background: transparent;
+    color: #3867d6;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.resendBtn:hover:not(:disabled) {
+    color: #244ba8;
+    text-decoration: underline;
+}
+
+.resendBtn:disabled {
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
 /* 5. The "Clear View" Transition on Hover */
 .imageSide:hover .billImg,
 .imageSide:hover .mmoneyImg {
@@ -467,7 +581,7 @@ form span {
 
 /* Small phones */
 
-@media(max-width:420px){
+@media(max-width:480px){
 
 
     .imageSide{
@@ -505,5 +619,17 @@ form span {
 
     }
 
+     .otpForm {
+        padding: 28px 20px;
+        max-width: 100%;
+    }
+
+    .otpForm h2 {
+        font-size: 22px;
+    }
+
+    .otpInput {
+        height: 54px;
+    }
 
 }
