@@ -418,8 +418,8 @@ const loginHandler = async (req, res) => {
         }
         if (isMatch) {
             const payload = {
-                // name : user.name,
                 id: user._id,
+                tokenVersion: user.tokenVersion || 0
             }
             const token = jwt.sign(payload,
                 process.env.JWT_SECRET,
@@ -428,9 +428,12 @@ const loginHandler = async (req, res) => {
                 }
             );
 
-            // user = user.toObject();
-            user.password = undefined;
-            // user.token = token;
+            const safeUser = {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                isEmailVerified: user.isEmailVerified
+            };
 
             const options = {
                 ...cookieOptions,
@@ -443,14 +446,9 @@ const loginHandler = async (req, res) => {
             return res.cookie("token", token, options).status(200).json({
                 success: true,
                 message: "login successfull!!",
-                user: user,
+                user: safeUser,
             })
 
-            // return res.status(200).json({
-            //     success: true,
-            //     user: user,
-            //     message: "login Successfull."
-            // })
         }
         return res.status(401).json({
             success: false,

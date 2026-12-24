@@ -5,6 +5,7 @@ import Expense from './pages/Dashboard/Expense.jsx'
 import Income from './pages/Dashboard/Income.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 import PublicRoute from './routes/PublicRoute.jsx'
+import ForgotPassword from './pages/Auth/ForgotPassword.jsx'
 import { ToastContainer } from 'react-toastify'
 const App = () => {
   return (
@@ -20,6 +21,7 @@ const App = () => {
       <Routes>
         <Route element={<PublicRoute />}>
           <Route path='/' element={<div><LoginSignup /></div>}></Route>
+          <Route path='/forgot-password' element = {<ForgotPassword/>}/>
         </Route>
         {/* ProtectedRoute */}
         <Route element={<ProtectedRoute />}>

@@ -192,6 +192,78 @@ export default function AuthContextProvider({ children }) {
 
     }
 
+    async function forgotPassword(email) {
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_APP_BASE_URL}/auth/forgot-password`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify({ email })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return {
+                    success: false,
+                    message: data.message || "Unable to process password reset request."
+                };
+            }
+
+            return {
+                success: true,
+                data
+            };
+
+        } catch (error) {
+            return {
+                success: false,
+                message: "Unable to connect to the server."
+            };
+        }
+    }
+
+    async function resetPassword(obj) {
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_APP_BASE_URL}/auth/reset-password`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify(obj)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return {
+                    success: false,
+                    message: data.message || "Password reset failed."
+                };
+            }
+
+            return {
+                success: true,
+                data
+            };
+
+        } catch (error) {
+            return {
+                success: false,
+                message: "Unable to connect to the server."
+            };
+        }
+    }
+
     async function logout() {
         try {
             const response = await fetch(`${import.meta.env.VITE_APP_BASE_URL}/auth/logout`,
@@ -225,12 +297,16 @@ export default function AuthContextProvider({ children }) {
         }
     }
 
+
+
     const value = {
         loading,
         user,
         login,
         verifyEmail,
         resendOTP,
+        forgotPassword,
+        resetPassword,
         logout,
         signup,
         authError,

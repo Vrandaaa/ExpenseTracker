@@ -44,6 +44,35 @@ const userSchema = new mongoose.Schema({
         type: Date,
         default: null
     },
+
+    // Password reset OTP (hashed)
+    passwordResetOTP: {
+        type: String,
+        default: null
+    },
+
+    // Password reset OTP expiration
+    passwordResetOTPExpiry: {
+        type: Date,
+        default: null
+    },
+
+    // Incorrect password reset OTP attempts
+    passwordResetAttempts: {
+        type: Number,
+        default: 0
+    },
+
+    // Last password reset OTP sent time
+    passwordResetLastSentAt: {
+        type: Date,
+        default: null
+    },
+
+    tokenVersion: {
+        type: Number,
+        default: 0
+    },
 })
 
 module.exports = mongoose.model("userData", userSchema);

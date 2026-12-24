@@ -243,11 +243,7 @@ const LoginSignup = () => {
 
               <p className="otpEmail">{email}</p>
 
-              <input
-                className="otpInput"
-                type="text"
-                placeholder="Enter 6-digit OTP"
-                value={otp}
+              <input className="otpInput" type="text" placeholder="Enter 6-digit OTP" value={otp}
                 onChange={(e) => {
                   const value = e.target.value.replace(/\D/g, "").slice(0, 6);
                   setOtp(value);
@@ -257,23 +253,14 @@ const LoginSignup = () => {
                 autoComplete="one-time-code"
               />
 
-              <button
-                className="submitBtn otpVerifyBtn"
-                type="submit"
-                disabled={isVerifying || otp.length !== 6}
-              >
+              <button className="submitBtn otpVerifyBtn" type="submit" disabled={isVerifying || otp.length !== 6}>
                 {isVerifying ? "Verifying..." : "Verify Email"}
               </button>
 
               <div className="otpResendSection">
                 <p>Didn't receive the code?</p>
 
-                <button
-                  className="resendBtn"
-                  type="button"
-                  onClick={resendOTPHandler}
-                  disabled={isResending || resendTimer > 0}
-                >
+                <button className="resendBtn" type="button" onClick={resendOTPHandler} disabled={isResending || resendTimer > 0}>
                   {isResending
                     ? "Sending..."
                     : resendTimer > 0
@@ -287,33 +274,18 @@ const LoginSignup = () => {
 
           ) : isLogin ? (
             <form action="" onSubmit={loginHandler} noValidate>
-              <input
-                type="email"
-                placeholder="Enter Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-
+              <input type="email" placeholder="Enter Email" value={email} onChange={(e) => setEmail(e.target.value)} />
               <div className='passwordField'>
-                <input
-                  type={!showPassword ? "password" : "text"}
-                  placeholder='Enter Password'
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <span
-                  className='eyeIcon'
-                  onClick={() => setShowPassword(!showPassword)}
-                >
+                <input type={!showPassword ? "password" : "text"} placeholder='Enter Password' value={password} onChange={(e) => setPassword(e.target.value)} />
+                <span className='eyeIcon' onClick={() => setShowPassword(!showPassword)}>
                   {showPassword ? <FaEye /> : <FaEyeSlash />}
                 </span>
-              </div>
 
-              <button
-                className='submitBtn'
-                type='submit'
-                disabled={isLoggingIn || !email.trim() || !password}
-              >
+              </div>
+              <button type="button" className="forgotPasswordLink" onClick={() => navigate("/forgot-password")}>
+                Forgot Password?
+              </button>
+              <button className='submitBtn' type='submit' disabled={isLoggingIn || !email.trim() || !password}>
                 {isLoggingIn ? "Logging in..." : "Login"}
               </button>
 
@@ -323,27 +295,16 @@ const LoginSignup = () => {
             </form>
           ) : (
             <form action="" onSubmit={signupHandler} noValidate>
-              <input
-                type="text"
+              <input type="text"
                 placeholder='Enter Name'
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
 
-              <input
-                type="email"
-                placeholder='Enter Email'
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+              <input type="email" placeholder='Enter Email' value={email} onChange={(e) => setEmail(e.target.value)} />
 
               <div className='passwordField'>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder='Enter Password'
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
+                <input type={showPassword ? 'text' : 'password'} placeholder='Enter Password' value={password} onChange={(e) => setPassword(e.target.value)} />
                 <span
                   className='eyeIcon'
                   onClick={() => setShowPassword(!showPassword)}
@@ -353,12 +314,7 @@ const LoginSignup = () => {
               </div>
 
               <div className='passwordField'>
-                <input
-                  type={showConfirmPassword ? 'text' : 'password'}
-                  placeholder='Confirm Password'
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                />
+                <input type={showConfirmPassword ? 'text' : 'password'} placeholder='Confirm Password' value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
                 <span
                   className='eyeIcon'
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -367,11 +323,7 @@ const LoginSignup = () => {
                 </span>
               </div>
 
-              <button
-                className='submitBtn'
-                type='submit'
-                disabled={isLoggingIn || !email.trim() || !password || !name.trim() || !confirmPassword}
-              >
+              <button className='submitBtn' type='submit' disabled={isLoggingIn || !email.trim() || !password || !name.trim() || !confirmPassword}>
                 {isLoggingIn ? "Signing up..." : "SignUp"}
               </button>
 
@@ -394,7 +346,7 @@ const LoginSignup = () => {
           <img src={money} alt="Money and POS" className="mmoneyImg" />
         </div>
       </div>
-      <ToastContainer
+      {/* <ToastContainer
         position="top-right"
         autoClose={2000}
         hideProgressBar={false}
@@ -402,7 +354,7 @@ const LoginSignup = () => {
         closeOnClick
         pauseOnHover
         theme="light"
-      />
+      /> */}
     </div>
   )
 }

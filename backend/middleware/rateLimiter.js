@@ -33,9 +33,21 @@ const resendOTPLimiter = createLimiter(
     "Too many OTP requests. Please try again after 15 minutes."
 );
 
+const forgotPasswordLimiter = createLimiter(
+    3,
+    "Too many password reset requests. Please try again after 15 minutes."
+);
+
+const resetPasswordLimiter = createLimiter(
+    5,
+    "Too many password reset attempts. Please try again after 15 minutes."
+);
+
 module.exports = {
     signupLimiter,
     loginLimiter,
     verifyEmailLimiter,
-    resendOTPLimiter
+    resendOTPLimiter,
+    forgotPasswordLimiter,
+    resetPasswordLimiter,
 };

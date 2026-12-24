@@ -140,6 +140,7 @@ const updateTransaction = async (req, res) => {
         transaction.type = updatedData.type.toLowerCase();
         transaction.date = updatedData.date;
         transaction.emoji = updatedData.emoji.trim();
+        transaction.updatedAt = new Date();
 
         const updatedTransaction = await transaction.save();
 
